@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Secret Awaits...</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#0d0010,#25002e,#0d0010);
+overflow:hidden;
+font-family:Arial,sans-serif;
+color:white;
+}
+
+.container{
+text-align:center;
+padding:30px;
+max-width:600px;
+}
+
+.lock{
+font-size:120px;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%,100%{transform:scale(1);}
+50%{transform:scale(1.1);}
+}
+
+h1{
+margin:20px 0;
+font-size:2rem;
+}
+
+p{
+opacity:.8;
+margin-bottom:20px;
+}
+
+input{
+padding:15px;
+width:250px;
+border:none;
+border-radius:50px;
+text-align:center;
+font-size:18px;
+outline:none;
+}
+
+button{
+margin-top:15px;
+padding:15px 35px;
+border:none;
+border-radius:50px;
+background:#ff4fa3;
+color:white;
+font-size:18px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+#error{
+margin-top:15px;
+color:#ff8a8a;
+}
+
+.countdown{
+margin-top:20px;
+font-size:18px;
+color:#ffd54f;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="lock">🔒</div>
+
+<h1>Someone Special Left You A Secret</h1>
+
+<p>Only the chosen one knows the key...</p>
+
+<input
+type="password"
+id="secretKey"
+placeholder="Enter Secret Key">
+
+<br>
+
+<button onclick="unlockSecret()">
+🔑 Unlock
+</button>
+
+<div id="error"></div>
+
+<div class="countdown" id="timer"></div>
+
+</div>
+
+<script>
+
+// PASSWORD
+const CORRECT_KEY = "LOVEUERUMA";
+
+// AUTO UNLOCK DATE & TIME
+const unlockTime = new Date("2026-06-15T00:10:00");
+
+// MANUAL UNLOCK
+function unlockSecret(){
+
+const key = document.getElementById("secretKey").value.trim().toUpperCase();
+
+if(key === CORRECT_KEY){
+
+alert("Password Correct ❤️");
+
+window.location.replace("surprise.html");
+
+}else{
+
+document.getElementById("error").innerHTML =
+"❌ Wrong key. Try again.";
+
+}
+
+}
+
+// PRESS ENTER TO UNLOCK
+document.getElementById("secretKey").addEventListener("keypress",function(e){
+
+if(e.key==="Enter"){
+unlockSecret();
+}
+
+});
+
+// COUNTDOWN
+function updateTimer(){
+
+const now = new Date();
+
+if(now >= unlockTime){
+
+window.location.replace("index.html");
+return;
+
+}
+
+const diff = unlockTime - now;
+
+const days = Math.floor(diff/(1000*60*60*24));
+const hrs = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+const mins = Math.floor((diff%(1000*60*60))/(1000*60));
+const secs = Math.floor((diff%(1000*60))/1000);
+
+document.getElementById("timer").innerHTML =
+"⏳ Secret unlocks automatically in "
++ days + "d "
++ hrs + "h "
++ mins + "m "
++ secs + "s";
+
+}
+
+setInterval(updateTimer,1000);
+updateTimer();
+
+</script>
+
+</body>
+</html>
